@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Escolinha Bola na Rede</title>
+
+<style>
+
+:root{
+--bg:#eef4ff;
+--text:#10213f;
+--primary:#1d4ed8;
+--primary-dark:#1e3a8a;
+--border:#e5eaf3;
+--radius:18px;
+--shadow:0 15px 30px rgba(0,0,0,0.08);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial;
+background:var(--bg);
+color:var(--text);
+}
+
+.container{
+width:min(1150px, calc(100% - 40px));
+margin:auto;
+}
+
+.topbar{
+background:white;
+border-bottom:1px solid var(--border);
+position:sticky;
+top:0;
+}
+
+.nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:16px 0;
+}
+
+.brand{
+display:flex;
+gap:12px;
+align-items:center;
+}
+
+.logo{
+width:50px;
+}
+
+.nav-links{
+display:flex;
+gap:20px;
+align-items:center;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#333;
+}
+
+.nav-btn{
+background:var(--primary);
+color:white;
+padding:8px 16px;
+border-radius:10px;
+font-weight:bold;
+}
+
+.hero{
+height:85vh;
+background:url("https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1600&q=80") center/cover;
+display:flex;
+align-items:center;
+position:relative;
+}
+
+.hero-overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(90deg,#1e3a8a 0%, rgba(30,58,138,0.6) 50%, rgba(0,0,0,0) 100%);
+}
+
+.hero-content{
+position:relative;
+color:white;
+max-width:550px;
+}
+
+.hero h1{
+font-size:3rem;
+margin-bottom:15px;
+}
+
+.hero-buttons{
+display:flex;
+gap:15px;
+margin-top:20px;
+}
+
+.btn-main{
+background:white;
+color:#1e3a8a;
+padding:14px 20px;
+border-radius:10px;
+font-weight:bold;
+text-decoration:none;
+}
+
+.btn-outline{
+border:2px solid white;
+padding:12px 20px;
+color:white;
+border-radius:10px;
+text-decoration:none;
+}
+
+section{
+padding:70px 0;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:35px;
+}
+
+.grid-3{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.card{
+background:white;
+border-radius:var(--radius);
+padding:25px;
+box-shadow:var(--shadow);
+}
+
+.gallery-photo{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:12px;
+}
+
+.schedule{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.schedule-card{
+background:white;
+padding:25px;
+border-radius:var(--radius);
+box-shadow:var(--shadow);
+}
+
+.price{
+font-size:2rem;
+font-weight:bold;
+color:var(--primary-dark);
+}
+
+form{
+display:flex;
+flex-direction:column;
+gap:12px;
+margin-top:15px;
+}
+
+input,select{
+padding:12px;
+border-radius:10px;
+border:1px solid var(--border);
+}
+
+button{
+background:var(--primary);
+color:white;
+border:none;
+padding:12px;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.footer{
+background:#101828;
+color:white;
+text-align:center;
+padding:40px 0;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+width:55px;
+height:55px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:24px;
+text-decoration:none;
+}
+
+@media(max-width:900px){
+
+.grid-3,
+.schedule{
+grid-template-columns:1fr;
+}
+
+.hero{
+height:auto;
+padding:120px 0;
+}
+
+}
+
+@media(max-width:768px){
+
+.nav-links{
+display:none;
+}
+
+.hero{
+padding:100px 0;
+height:auto;
+}
+
+.hero h1{
+font-size:2rem;
+}
+
+.hero-buttons{
+flex-direction:column;
+}
+
+.btn-main,
+.btn-outline{
+width:100%;
+text-align:center;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+<div class="container nav">
+
+<div class="brand">
+<img src="logo-bola-na-rede.png" class="logo">
+
+<div>
+<h3>Escolinha Bola na Rede</h3>
+<span>Desde 2024</span>
+</div>
+
+</div>
+
+<nav class="nav-links">
+
+<a href="#sobre">Sobre</a>
+<a href="#treinos">Treinos</a>
+<a href="#horarios">Horários</a>
+
+<a class="nav-btn" href="#matricula">
+Matricular
+</a>
+
+</nav>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-overlay"></div>
+
+<div class="container hero-content">
+
+<h1>Formando atletas através do futebol</h1>
+
+<p>
+Treinos organizados para crianças de 4 a 13 anos desenvolverem
+disciplina, técnica e trabalho em equipe.
+</p>
+
+<div class="hero-buttons">
+
+<a class="btn-main" href="#matricula">Matricular meu filho</a>
+
+<a class="btn-outline" href="https://wa.me/5599985457391">
+Falar no WhatsApp
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="sobre">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Sobre a Escolinha</h2>
+</div>
+
+<div class="grid-3">
+
+<div class="card">
+<h3>⚽ Metodologia</h3>
+<p>Treinos focados em fundamentos técnicos.</p>
+</div>
+
+<div class="card">
+<h3>🏆 Disciplina</h3>
+<p>Respeito e espírito de equipe.</p>
+</div>
+
+<div class="card">
+<h3>📈 Desenvolvimento</h3>
+<p>Evolução física e esportiva.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="treinos">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Treinos</h2>
+</div>
+
+<div class="grid-3">
+
+<img class="gallery-photo" src="https://images.unsplash.com/photo-1517466787929-bc90951d0974">
+
+<img class="gallery-photo" src="https://images.unsplash.com/photo-1522778119026-d647f0596c20">
+
+<img class="gallery-photo" src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55">
+
+</div>
+
+</div>
+
+</section>
+
+<section id="horarios">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Horários de Treino</h2>
+</div>
+
+<div class="schedule">
+
+<div class="schedule-card">
+
+<h3>Segunda</h3>
+
+<p>17:00 às 18:30</p>
+
+<p>Categorias: 4 a 13 anos</p>
+
+</div>
+
+<div class="schedule-card">
+
+<h3>Quarta</h3>
+
+<p>17:00 às 18:30</p>
+
+<p>Categorias: 4 a 13 anos</p>
+
+</div>
+
+<div class="schedule-card">
+
+<h3>Quinta</h3>
+
+<p>17:00 às 18:30</p>
+
+<p>Categorias: 4 a 13 anos</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="matricula">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>Matrícula Online</h2>
+
+<p>Preencha os dados para iniciar a matrícula.</p>
+
+</div>
+
+<div class="card">
+
+<form>
+
+<input type="text" placeholder="Nome da criança">
+
+<input type="number" placeholder="Idade">
+
+<input type="text" placeholder="Nome do responsável">
+
+<input type="tel" placeholder="Telefone / WhatsApp">
+
+<select>
+
+<option>Categoria</option>
+<option>4 a 8 anos</option>
+<option>9 a 13 anos</option>
+
+</select>
+
+<button>
+Enviar matrícula
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<footer class="footer">
+
+<div class="container">
+
+<p><strong>Escolinha Bola na Rede</strong></p>
+<p>Projeto esportivo voltado ao desenvolvimento infantil.</p>
+
+</div>
+
+</footer>
+
+<a class="whatsapp" href="https://wa.me/5599985457391">💬</a>
+
+</body>
+</html>
